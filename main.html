@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Análisis Numérico</title>
+    <script src="sweetalert2.min.js"></script>
+    <script src="mathjs.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Proyecto Análisis Numérico</h1>
+        <h2>Integrantes: Nicolás Pérez, Benjamín Bastán</h2>
+
+        <div style="display: flex;">
+            <label>Función</label>
+            <p id="helpbutton" onclick="showHelp()">?</p>
+        </div>
+        <input type="text" id="function" placeholder="Ej: x²+y²">
+        <p class="help">
+            Se recomienda utilizar nombres de variables simples (x, y, z, r, etc.).
+            Si una constante posee incertidumbre, defínala como una variable.
+            El campo de decimales es opcional, y será ignorado si no se ingresa ningún valor.<br>
+            Para más información del formato se recomienda apretar el botón 
+            con el signo de pregunta (?) al lado de <b>Función</b>.
+        </p>
+
+        <div id="variables">
+            <div class="variable">
+                <div class="variable-grid">
+                    <div>
+                        <label>Variable</label>
+                        <input type="text" class="var" placeholder="x" maxlength="1">
+                    </div>
+
+                    <div>
+                        <label>Valor</label>
+                        <input type="text" class="value" placeholder="e^2">
+                    </div>
+
+                    <div>
+                        <label>Cota de error</label>
+                        <input type="text" class="error" placeholder="0.0005">
+                    </div>
+
+                    <div>
+                        <label>Decimales (Opcional)</label>
+                        <input type="number" class="decimals" placeholder="3">
+                    </div>
+                </div>
+                <button class="delete" onclick="removeVar(0)">
+                    Eliminar variable
+                </button>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="addv" onclick="addVar()">Añadir variable</button>
+        </div>
+
+        <button class="calculate" onclick="process()">
+            Calcular error
+        </button>
+    </div>
+</body>
+<script src="main.js"></script>
+</html>
